@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 디지털혁신 사업계획 | 행정안전부 기획조정실</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=Noto+Sans+KR:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #F7F3EA;
+    --paper-line: #E4DCC8;
+    --ink: #1C2B4A;
+    --ink-soft: #4A5670;
+    --seal: #A8342A;
+    --seal-soft: #C9564A;
+    --gold: #B2934C;
+    --card: #FFFFFF;
+    --good: #1F6F4A;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background: var(--paper);
+    background-image:
+      repeating-linear-gradient(0deg, rgba(178,147,76,0.05) 0px, rgba(178,147,76,0.05) 1px, transparent 1px, transparent 40px);
+    color: var(--ink);
+    font-family: 'Noto Sans KR', sans-serif;
+    min-height:100vh;
+  }
+
+  /* ===== Letterhead ===== */
+  header.letterhead{
+    max-width:1160px;
+    margin: 0 auto;
+    padding: 48px 28px 28px;
+    position: relative;
+  }
+  .doc-no{
+    font-family:'Roboto Mono', monospace;
+    font-size:12px;
+    color: var(--ink-soft);
+    letter-spacing: 0.08em;
+  }
+  .letterhead-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    border-bottom: 3px solid var(--ink);
+    padding-bottom: 18px;
+    margin-top: 10px;
+    gap: 24px;
+  }
+  .title-block h1{
+    font-family:'Noto Serif KR', serif;
+    font-weight: 900;
+    font-size: clamp(28px, 4vw, 42px);
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+  .title-block p{
+    margin:0;
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+  .seal{
+    flex-shrink:0;
+    width: 78px;
+    height: 78px;
+    border: 3px solid var(--seal);
+    border-radius: 6px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transform: rotate(-6deg);
+    position: relative;
+  }
+  .seal::before{
+    content:'';
+    position:absolute;
+    inset: 6px;
+    border: 1px solid var(--seal);
+    border-radius: 3px;
+  }
+  .seal span{
+    font-family:'Noto Serif KR', serif;
+    font-weight: 900;
+    color: var(--seal);
+    font-size: 15px;
+    line-height:1.15;
+    text-align:center;
+    letter-spacing: -0.02em;
+  }
+
+  /* ===== Control bar ===== */
+  .control-bar{
+    max-width:1160px;
+    margin: 26px auto 0;
+    padding: 0 28px;
+    display:flex;
+    flex-wrap: wrap;
+    align-items:center;
+    gap: 16px;
+    justify-content: space-between;
+  }
+  .search-wrap{
+    flex: 1 1 320px;
+    position: relative;
+    max-width: 480px;
+  }
+  .search-wrap input{
+    width:100%;
+    padding: 13px 16px 13px 40px;
+    border: 2px solid var(--ink);
+    border-radius: 2px;
+    background: var(--card);
+    font-family:'Noto Sans KR', sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .search-wrap input:focus{
+    border-color: var(--seal);
+    box-shadow: 0 0 0 3px rgba(168,52,42,0.12);
+  }
+  .search-wrap::before{
+    content:'';
+    position:absolute;
+    left: 14px; top:50%;
+    width: 14px; height:14px;
+    transform: translateY(-50%);
+    border: 2px solid var(--ink-soft);
+    border-radius:50%;
+    pointer-events:none;
+  }
+  .search-wrap::after{
+    content:'';
+    position:absolute;
+    left: 25px; top: 62%;
+    width: 7px; height:2px;
+    background: var(--ink-soft);
+    transform: rotate(45deg);
+    pointer-events:none;
+  }
+  .result-count{
+    font-family:'Roboto Mono', monospace;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--card);
+    border: 1px solid var(--paper-line);
+    border-left: 4px solid var(--seal);
+    padding: 10px 16px;
+    white-space: nowrap;
+  }
+  .result-count b{
+    color: var(--seal);
+    font-size: 17px;
+    margin: 0 2px;
+  }
+
+  /* ===== Cards grid ===== */
+  main{
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 28px 28px 80px;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+    gap: 18px;
+  }
+  .card{
+    background: var(--card);
+    border: 1px solid var(--paper-line);
+    border-radius: 3px;
+    position: relative;
+    padding: 18px 18px 16px;
+    display:flex;
+    flex-direction:column;
+    gap: 10px;
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .card:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(28,43,74,0.10);
+    border-color: var(--gold);
+  }
+  .card .tab{
+    position:absolute;
+    top: -1px; left: 18px;
+    background: var(--ink);
+    color: #F7F3EA;
+    font-family:'Roboto Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    padding: 3px 9px 4px;
+    border-radius: 0 0 3px 3px;
+  }
+  .card h3{
+    margin: 12px 0 0;
+    font-family:'Noto Serif KR', serif;
+    font-weight: 700;
+    font-size: 17px;
+    line-height:1.35;
+    color: var(--ink);
+  }
+  .card .period{
+    font-size: 12px;
+    color: var(--ink-soft);
+    font-family:'Roboto Mono', monospace;
+  }
+  .divider{
+    height:1px;
+    background: repeating-linear-gradient(90deg, var(--paper-line) 0 6px, transparent 6px 10px);
+    margin: 2px 0;
+  }
+  .figures{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 10px;
+    font-family:'Roboto Mono', monospace;
+    font-size: 12.5px;
+  }
+  .figures .f-label{
+    color: var(--ink-soft);
+    font-family:'Noto Sans KR', sans-serif;
+    font-size: 11.5px;
+    margin-bottom: 1px;
+  }
+  .figures .f-val{
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .summary{
+    margin-top: 4px;
+    padding-top: 10px;
+    border-top: 1px solid var(--paper-line);
+    display:flex;
+    justify-content: space-between;
+    align-items:baseline;
+  }
+  .summary .s-label{
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  .summary .s-val{
+    font-family:'Roboto Mono', monospace;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .s-val.pos{ color: var(--good); }
+  .s-val.neg{ color: var(--seal); }
+
+  .empty{
+    grid-column: 1 / -1;
+    text-align:center;
+    padding: 70px 20px;
+    color: var(--ink-soft);
+    font-family:'Noto Serif KR', serif;
+  }
+  .empty .mark{
+    font-size: 34px;
+    color: var(--seal);
+    margin-bottom: 10px;
+    font-family:'Noto Serif KR', serif;
+    font-weight:900;
+  }
+
+  footer{
+    max-width:1160px;
+    margin: 0 auto;
+    padding: 18px 28px 40px;
+    color: var(--ink-soft);
+    font-size: 12px;
+    border-top: 1px solid var(--paper-line);
+    font-family:'Roboto Mono', monospace;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .card{ transition:none; }
+  }
+
+  input:focus-visible, .search-wrap input:focus-visible{
+    outline: 2px solid var(--seal);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+
+<header class="letterhead">
+  <div class="doc-no">문서번호 DP-2026-PLAN · 행정안전부 기획조정실</div>
+  <div class="letterhead-row">
+    <div class="title-block">
+      <h1>2026년 디지털혁신 사업계획</h1>
+      <p>부처 직원 열람용 · 사업별 초기비용 · 운영비 · 예상수익 현황</p>
+    </div>
+    <div class="seal" aria-hidden="true"><span>행안부<br>기획</span></div>
+  </div>
+</header>
+
+<div class="control-bar">
+  <div class="search-wrap">
+    <input type="text" id="searchInput" placeholder="사업명 또는 사업ID로 검색 (예: DP-001, 과제 3)" aria-label="사업 검색">
+  </div>
+  <div class="result-count" id="resultCount">결과 <b>0</b>건</div>
+</div>
+
+<main>
+  <div class="grid" id="cardGrid"></div>
+</main>
+
+<footer>2026 디지털혁신 사업계획 데이터 · 정적 열람 페이지 · 금액 단위: 원</footer>
+
+<script>
+const projects = [
+  {"사업ID":"DP-001","사업명":"디지털혁신 과제 1","초기비용":831000000,"연간운영비":126000000,"연간수익":418000000,"기간":4},
+  {"사업ID":"DP-002","사업명":"디지털혁신 과제 2","초기비용":805000000,"연간운영비":29000000,"연간수익":358000000,"기간":2},
+  {"사업ID":"DP-003","사업명":"디지털혁신 과제 3","초기비용":770000000,"연간운영비":107000000,"연간수익":286000000,"기간":6},
+  {"사업ID":"DP-004","사업명":"디지털혁신 과제 4","초기비용":993000000,"연간운영비":182000000,"연간수익":110000000,"기간":8},
+  {"사업ID":"DP-005","사업명":"디지털혁신 과제 5","초기비용":184000000,"연간운영비":43000000,"연간수익":163000000,"기간":10},
+  {"사업ID":"DP-006","사업명":"디지털혁신 과제 6","초기비용":947000000,"연간운영비":16000000,"연간수익":72000000,"기간":4},
+  {"사업ID":"DP-007","사업명":"디지털혁신 과제 7","초기비용":209000000,"연간운영비":187000000,"연간수익":115000000,"기간":10},
+  {"사업ID":"DP-008","사업명":"디지털혁신 과제 8","초기비용":635000000,"연간운영비":85000000,"연간수익":143000000,"기간":7},
+  {"사업ID":"DP-009","사업명":"디지털혁신 과제 9","초기비용":981000000,"연간운영비":197000000,"연간수익":347000000,"기간":7},
+  {"사업ID":"DP-010","사업명":"디지털혁신 과제 10","초기비용":332000000,"연간운영비":178000000,"연간수익":343000000,"기간":10},
+  {"사업ID":"DP-011","사업명":"디지털혁신 과제 11","초기비용":354000000,"연간운영비":32000000,"연간수익":238000000,"기간":4},
+  {"사업ID":"DP-012","사업명":"디지털혁신 과제 12","초기비용":694000000,"연간운영비":65000000,"연간수익":404000000,"기간":10},
+  {"사업ID":"DP-013","사업명":"디지털혁신 과제 13","초기비용":622000000,"연간운영비":131000000,"연간수익":472000000,"기간":5},
+  {"사업ID":"DP-014","사업명":"디지털혁신 과제 14","초기비용":829000000,"연간운영비":82000000,"연간수익":160000000,"기간":9},
+  {"사업ID":"DP-015","사업명":"디지털혁신 과제 15","초기비용":922000000,"연간운영비":127000000,"연간수익":320000000,"기간":4},
+  {"사업ID":"DP-016","사업명":"디지털혁신 과제 16","초기비용":825000000,"연간운영비":144000000,"연간수익":201000000,"기간":1},
+  {"사업ID":"DP-017","사업명":"디지털혁신 과제 17","초기비용":593000000,"연간운영비":47000000,"연간수익":117000000,"기간":7},
+  {"사업ID":"DP-018","사업명":"디지털혁신 과제 18","초기비용":625000000,"연간운영비":74000000,"연간수익":101000000,"기간":8},
+  {"사업ID":"DP-019","사업명":"디지털혁신 과제 19","초기비용":456000000,"연간운영비":34000000,"연간수익":480000000,"기간":2},
+  {"사업ID":"DP-020","사업명":"디지털혁신 과제 20","초기비용":413000000,"연간운영비":134000000,"연간수익":391000000,"기간":2},
+  {"사업ID":"DP-021","사업명":"디지털혁신 과제 21","초기비용":676000000,"연간운영비":34000000,"연간수익":412000000,"기간":7},
+  {"사업ID":"DP-022","사업명":"디지털혁신 과제 22","초기비용":398000000,"연간운영비":15000000,"연간수익":331000000,"기간":8},
+  {"사업ID":"DP-023","사업명":"디지털혁신 과제 23","초기비용":711000000,"연간운영비":168000000,"연간수익":251000000,"기간":7},
+  {"사업ID":"DP-024","사업명":"디지털혁신 과제 24","초기비용":938000000,"연간운영비":196000000,"연간수익":277000000,"기간":5},
+  {"사업ID":"DP-025","사업명":"디지털혁신 과제 25","초기비용":867000000,"연간운영비":26000000,"연간수익":140000000,"기간":8},
+  {"사업ID":"DP-026","사업명":"디지털혁신 과제 26","초기비용":897000000,"연간운영비":21000000,"연간수익":216000000,"기간":5},
+  {"사업ID":"DP-027","사업명":"디지털혁신 과제 27","초기비용":993000000,"연간운영비":12000000,"연간수익":328000000,"기간":4},
+  {"사업ID":"DP-028","사업명":"디지털혁신 과제 28","초기비용":678000000,"연간운영비":70000000,"연간수익":368000000,"기간":4},
+  {"사업ID":"DP-029","사업명":"디지털혁신 과제 29","초기비용":334000000,"연간운영비":108000000,"연간수익":128000000,"기간":10},
+  {"사업ID":"DP-030","사업명":"디지털혁신 과제 30","초기비용":186000000,"연간운영비":175000000,"연간수익":393000000,"기간":7}
+];
+
+const grid = document.getElementById('cardGrid');
+const input = document.getElementById('searchInput');
+const countEl = document.getElementById('resultCount');
+
+function formatWon(n){
+  return n.toLocaleString('ko-KR') + '원';
+}
+
+function formatEok(n){
+  // 억원 단위 표기 (소수 첫째자리)
+  const eok = n / 100000000;
+  return eok.toLocaleString('ko-KR', {minimumFractionDigits:1, maximumFractionDigits:1}) + '억원';
+}
+
+function buildCard(p){
+  const totalCost = p.초기비용 + (p.연간운영비 * p.기간);
+  const totalRevenue = p.연간수익 * p.기간;
+  const net = totalRevenue - totalCost;
+  const netClass = net >= 0 ? 'pos' : 'neg';
+  const netSign = net >= 0 ? '+' : '';
+
+  const card = document.createElement('article');
+  card.className = 'card';
+  card.innerHTML = `
+    <span class="tab">${p.사업ID}</span>
+    <h3>${p.사업명}</h3>
+    <div class="period">사업기간 ${p.기간}년</div>
+    <div class="divider"></div>
+    <div class="figures">
+      <div>
+        <div class="f-label">초기비용</div>
+        <div class="f-val">${formatEok(p.초기비용)}</div>
+      </div>
+      <div>
+        <div class="f-label">연간운영비</div>
+        <div class="f-val">${formatEok(p.연간운영비)}</div>
+      </div>
+      <div>
+        <div class="f-label">연간수익</div>
+        <div class="f-val">${formatEok(p.연간수익)}</div>
+      </div>
+      <div>
+        <div class="f-label">기간 합산비용</div>
+        <div class="f-val">${formatEok(totalCost)}</div>
+      </div>
+    </div>
+    <div class="summary">
+      <span class="s-label">기간 합산 순이익</span>
+      <span class="s-val ${netClass}">${netSign}${formatEok(net)}</span>
+    </div>
+  `;
+  return card;
+}
+
+function render(list){
+  grid.innerHTML = '';
+  if(list.length === 0){
+    const empty = document.createElement('div');
+    empty.className = 'empty';
+    empty.innerHTML = `<div class="mark">— 검색 결과 없음 —</div>검색어와 일치하는 사업이 없습니다.`;
+    grid.appendChild(empty);
+  } else {
+    list.forEach(p => grid.appendChild(buildCard(p)));
+  }
+  countEl.innerHTML = `결과 <b>${list.length}</b>건`;
+}
+
+function filterProjects(keyword){
+  const kw = keyword.trim().toLowerCase();
+  if(kw === '') return projects;
+  return projects.filter(p =>
+    p.사업명.toLowerCase().includes(kw) ||
+    p.사업ID.toLowerCase().includes(kw)
+  );
+}
+
+input.addEventListener('input', (e) => {
+  render(filterProjects(e.target.value));
+});
+
+render(projects);
+</script>
+
+</body>
+</html>
